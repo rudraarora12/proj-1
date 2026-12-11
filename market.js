@@ -4,7 +4,6 @@ const marketPaths = {
   discover:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2z"/>',
   native:'<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 14h12m-8 3h4"/><circle cx="12" cy="8" r="1"/>',
   rewards:'<path d="M3 8h18v4H3zM5 12v8h14v-8M12 8v12m0-12H8a3 3 0 1 1 3-3zm0 0h4a3 3 0 1 0-3-3z"/>',
-  pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
   cart:'<path d="M2 3h3l3 12h11l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'
 };
@@ -51,7 +50,6 @@ const entries = new Map([...services,...products].map(item => [item[0],item]));
 const money = amount => "₹" + amount.toLocaleString("en-IN");
 const art = name => name === "living-room" ? "living-room.webp" : "catalog/" + name + ".webp";
 const cartKey = "uc-market-cart-v1";
-const locationKey = "uc-market-location-v1";
 function readMarket(key,fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
@@ -160,8 +158,6 @@ function renderRewards() {
 
 const cartDock = $("#cart-dock");
 const search = $("#service-search");
-const initialLocations = ["Chandigarh Airport Area","Sector 17, Chandigarh","Mohali","Panchkula","New Delhi","Bengaluru"];
-$("#location-name").textContent = readMarket(locationKey,initialLocations[0]);
 function updateCart() {
   const count = [...cart.values()].reduce((total,quantity) => total + quantity,0);
   $("#bag-count").textContent = count;
@@ -215,12 +211,6 @@ function compare() {
   sheet("Compare Native models",'<div class="compare-table"><table><thead><tr><th>Model</th><th>Key feature</th><th>Price</th></tr></thead><tbody>' +
     products.map(item => '<tr><th scope="row">' + item[1] + '</th><td>' + item[7] + '</td><td>' + money(item[4]) +
       '</td></tr>').join("") + '</tbody></table></div><p class="detail-note">Illustrative specs and prices.</p>');
-}
-function openLocation() {
-  const selected = $("#location-name").textContent;
-  sheet("Choose your service area",'<div class="location-options">' + initialLocations.map((name,index) =>
-    '<button class="button ' + (selected === name ? "primary" : "outline") + '" data-shop="set-location" data-item="' + index + '">' + name +
-    '</button>').join("") + '</div><p class="detail-note">Your service area is saved on this device.</p>');
 }
 function emailInvite() {
   sheet("Invite by email", '<form id="email-invite-form" class="log-form"><label>Friend’s email address<input name="recipient" type="email" placeholder="name@example.com" required maxlength="254" autofocus></label><p class="detail-note">Review your invite in your email app before sending.</p><div class="dialog-actions"><button type="button" class="button outline" data-action="close">Cancel</button><button class="button primary">Open email draft</button></div></form>');
@@ -309,8 +299,6 @@ document.addEventListener("click",event => {
     case "add": changeCart(id,1); break;
     case "remove": changeCart(id,-1); break;
     case "compare": compare(); break;
-    case "location": openLocation(); break;
-    case "set-location": $("#location-name").textContent = initialLocations[Number(id)]; saveMarket(locationKey,initialLocations[Number(id)]); closeSheet(); break;
     case "email-invite": emailInvite(); break;
     case "invite": copySummary(inviteUrl(),"Invite link copied!"); break;
     case "share": shareInvite(); break;
@@ -365,7 +353,7 @@ function renderPayment() {
     '</fieldset><div class="pay-foot"><button class="button primary checkout-continue" type="submit">Confirm checkout ' + icon("arrow") +
     '</button><p class="pay-note">No payment details are required. You won’t be charged.</p></div></form>' +
     '<section class="panel"><header class="panel-head"><span class="tile sand">' + marketIcon("cart") +
-    '</span><div><h2>Order summary</h2><p>' + escape($("#location-name").textContent) + '</p></div></header><div class="order-summary">' +
+    '</span><div><h2>Order summary</h2><p>Review your items before confirming</p></div></header><div class="order-summary">' +
     rows + '<div class="cart-total"><span>Order total</span><strong>' + money(total) + '</strong></div></div></section></div>';
 }
 $("#payment").addEventListener("submit",event => {
