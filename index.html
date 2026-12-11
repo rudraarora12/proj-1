@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5f1">
+<title>Home Care Companion · Urban Company</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="market.css">
+<script src="app.js" defer></script>
+<script src="market.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+  <a class="brand" href="#discover"><span class="mark" data-icon="home"></span><span>Urban Company<small>Home Care Companion</small></span></a>
+  <nav aria-label="Main navigation" class="nav">
+    <div class="nav-indicator"></div>
+    <a href="#discover" data-route="discover"><span data-market-icon="discover"></span> Discover</a>
+    <a href="#native" data-route="native"><span data-market-icon="native"></span> Native</a>
+    <a href="#rewards" data-route="rewards"><span data-market-icon="rewards"></span> Rewards</a>
+    <a href="#tracker" data-route="tracker"><span data-icon="grid"></span> Home Tracker</a>
+    <a href="#care" data-route="care"><span data-icon="sparkles"></span> UC Care AI</a>
+  </nav>
+  <div class="rail-foot"><span class="avatar" data-icon="home"></span><span>My home<small>Service workspace</small></span></div>
+</aside>
+<main class="main">
+  <header class="bar">
+    <span id="breadcrumb">My home <span class="chevron">/</span> Discover</span>
+    <div class="bar-actions">
+      <span class="today" id="today"></span>
+      <button class="bar-shortcut" type="button" data-shop="global-search" aria-label="Find a service" aria-keyshortcuts="Control+k Meta+k"><span data-market-icon="search"></span><span class="shortcut-label">Find a service</span><kbd>Ctrl K</kbd></button>
+      <button class="bar-shortcut cart-shortcut" type="button" data-shop="cart" aria-label="Open cart"><span data-market-icon="cart"></span><span class="shortcut-label">Cart</span><b id="bag-count">0</b></button>
+    </div>
+  </header>
+  <section id="discover" class="view marketplace" hidden>
+    <div class="market-tools">
+      <button class="location-button" data-shop="location"><span data-market-icon="pin"></span><span><small>Service location</small><b id="location-name">Chandigarh Airport Area</b></span><span data-icon="arrow"></span></button>
+      <button class="bar-shortcut carousel-toggle" type="button" data-shop="toggle-carousel" aria-pressed="false">Pause slides</button>
+    </div>
+    <label class="market-search"><span data-market-icon="search"></span><input id="service-search" type="search" placeholder="Search services" aria-label="Search services"></label>
+    <div id="discovery-content"></div>
+  </section>
+  <section id="native" class="view marketplace" hidden></section>
+  <section id="rewards" class="view marketplace" hidden></section>
+  <section id="payment" class="view checkout" hidden></section>
+  <section id="tracker" class="view" hidden>
+    <div class="intro"><div><h1>Home Tracker</h1><p>Your service history, warranty coverage and upcoming upkeep.</p></div><button class="button primary" data-action="log"><span data-icon="plus"></span> Log completed service</button></div>
+    <article class="hero" id="checkin"></article>
+    <div class="metrics" id="metrics"></div>
+    <div class="columns">
+      <section class="panel">
+        <header class="panel-head"><span class="tile sage" data-icon="shield"></span><div><h2>Warranty vault</h2><p>Coverage for your completed services</p></div></header>
+        <div id="vault"></div>
+      </section>
+      <section class="panel">
+        <header class="panel-head"><span class="tile sand" data-icon="calendar"></span><div><h2>Maintenance timeline</h2><p>Upcoming care for your home</p></div></header>
+        <div id="timeline"></div>
+      </section>
+    </div>
+    <section class="next"><h2>Next for your home</h2><div id="suggestions" class="suggestions"></div></section>
+  </section>
+  <section id="care" class="view" hidden>
+    <div class="intro"><div><h1>UC Care AI</h1><p>Service guidance before, during and after a visit.</p></div></div>
+    <div class="care-grid">
+      <section class="chat panel" aria-label="Chat with UC Care AI">
+        <header class="panel-head"><span class="tile peach" data-icon="sparkles"></span><div><h2>Care assistant</h2><p>Built-in service guidance</p></div></header>
+        <div id="messages" tabindex="0" role="log" aria-label="Chat messages" aria-live="polite"></div>
+        <div id="prompts" class="prompts"></div>
+        <form id="composer"><label class="sr" for="message">Your message</label><input id="message" required maxlength="700" placeholder="Ask about a service or warranty…"><button class="button primary send" aria-label="Send message" data-icon="send"></button></form>
+      </section>
+      <aside class="panel context">
+        <header class="panel-head"><span class="tile sage" data-icon="shield"></span><div><h2>Service context</h2><p>From your Home Tracker</p></div></header>
+        <div id="context"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+<button id="cart-dock" data-shop="cart" hidden><span data-market-icon="cart"></span><span id="cart-copy"></span><b>View cart</b></button>
+<div id="toast" role="status"></div>
+</body>
+</html>
